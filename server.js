@@ -5,6 +5,8 @@ import dotenv from "dotenv";
 import nodemailer from "nodemailer";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
+import authRoutes from "./routes/auth.js"; // NEW
+
 import patientRoutes from "./routes/patients.js";
 import therapyRoutes from "./routes/therapies.js";
 import notificationRoutes from "./routes/notifications.js";
@@ -36,6 +38,9 @@ app.use("/api/patients", patientRoutes);
 app.use("/api/therapies", therapyRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/appointments", appointmentRoutes); // NEW: Use the appointments router
+// Auth Routes
+app.use("/api/auth", authRoutes);
+
 
 // New email sending endpoint
 app.post('/api/send-email', async (req, res) => {
